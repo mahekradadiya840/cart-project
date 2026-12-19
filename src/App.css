@@ -204,3 +204,48 @@
     transform: rotate(20deg) scale(1.25);
   }
 }
+
+
+/* Product Card Shadow */
+.product-card {
+  border: none !important;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+/* Product Card Hover */
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.20);
+}
+
+/* Header Cart Hover */
+.cart-hover {
+  padding: 8px 15px !important;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+/* Mouse goes on Cart */
+.cart-hover:hover {
+  background-color: #a5c2d0;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(0, 70, 100, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Cart Icon Hover */
+.cart-hover:hover svg {
+  transform: scale(1.2);
+  transition: 0.3s ease;
+}
+
+.product-card img {
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.1);
+}

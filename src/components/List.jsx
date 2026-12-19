@@ -62,17 +62,16 @@ const List = () => {
             <div className="row">
                 {data.map((item) => (
                     <div key={item.id} className='col-lg-4 col-md-6 col-12 p-2'>
-                        <div className='card p-1 h-100'>
-                            <div>
+                        <div className='card product-card p-1 h-100'>                            <div>
 
-                                <img
-                                    src={item.thumbnail}
-                                    className='img-fluid w-80'
-                                    alt={item.title}
-                                    style={{ cursor: 'pointer' }}
-                                    onClick={() => navigate(`/product/${item.id}`)}
-                                />
-                            </div>
+                            <img
+                                src={item.thumbnail}
+                                className='img-fluid w-80'
+                                alt={item.title}
+                                style={{ cursor: 'pointer' }}
+                                onClick={() => navigate(`/product/${item.id}`)}
+                            />
+                        </div>
                             <div className='card-body d-flex flex-column justify-content-between'>
                                 <div className='row'>
                                     <div className='col-8'>

@@ -45,27 +45,19 @@ const Header = () => {
 
                                 <Link
                                     to="/cart"
-                                    className="nav-link active effect d-inline-flex align-items-center gap-1"
+                                    className="nav-link cart-hover d-inline-flex align-items-center gap-2"
                                 >
                                     Cart
 
-                                    <div className="position-relative">
+                                    <div className="position-relative cart-icon">
+                                        <SlBasketLoaded size={20} />
 
-                                        <SlBasketLoaded size={18} />
-
-                                        {
-                                            cartData?.length > 0 && (
-                                                <span
-                                                    className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-                                                    style={{ fontSize: "10px" }}
-                                                >
-                                                    {cartData.reduce((total, item) => total + item.qty, 0)}
-                                                </span>
-                                            )
-                                        }
-
+                                        {cartData?.length > 0 && (
+                                            <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                                {cartData.reduce((total, item) => total + item.qty, 0)}
+                                            </span>
+                                        )}
                                     </div>
-
                                 </Link>
 
                             </li>
