@@ -17,8 +17,8 @@ const Header = () => {
                 <div className="container-fluid">
 
                     <Link className="navbar-brand d-flex align-items-center gap-3" to="/">
-                        <img src="https://cdn-icons-png.flaticon.com/128/18973/18973395.png" alt="" style={{ height: "55px", width: "auto" }} />
-                        <h2 className="m-0">Products</h2>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiQ05HAF1SnS2dO3PbQmVWgKXtixnYN6cKa9o55qgWpw&s=10" alt="" style={{ height: "55px", width: "auto" }} />
+                        <h2 className="m-0">ZENVORA</h2>
                     </Link>
 
                     <button
@@ -59,7 +59,7 @@ const Header = () => {
                                                     className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
                                                     style={{ fontSize: "10px" }}
                                                 >
-                                                    {cartData.length}
+                                                    {cartData.reduce((total, item) => total + item.qty, 0)}
                                                 </span>
                                             )
                                         }

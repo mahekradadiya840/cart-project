@@ -54,9 +54,9 @@ const List = () => {
     return (
         <div className="container">
 
-            <h1 className="text-capitalize">
-                {category ? category.replace(/-/g, " ") : "All Products"}
-            </h1>
+            <h3 className="text-capitalize">
+                {category ? category.replace(/-/g, " ") : "Products"}
+            </h3>
 
             {loading && <p>...</p>}
             <div className="row">

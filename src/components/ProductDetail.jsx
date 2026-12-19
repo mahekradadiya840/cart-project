@@ -33,7 +33,6 @@ const ProductDetail = () => {
 
     function saveTocart() {
         dispatch(addTocart(product));
-        navigate('/cart');
     }
 
     if (loading) return <div className="container"><p>...</p></div>;
