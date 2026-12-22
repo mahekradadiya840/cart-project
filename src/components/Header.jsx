@@ -1,5 +1,7 @@
+
 import { SlBasketLoaded } from "react-icons/sl";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import { setCategory } from "../cart/cartSlice";
 import { Link } from "react-router-dom";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
@@ -7,6 +9,7 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 const Header = () => {
 
     const cartData = useSelector((state) => state.cart.cartData);
+    const dispatch = useDispatch();
 
     return (
 
@@ -17,7 +20,11 @@ const Header = () => {
                 <div className="container-fluid">
 
                     <Link className="navbar-brand d-flex align-items-center gap-3" to="/">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiQ05HAF1SnS2dO3PbQmVWgKXtixnYN6cKa9o55qgWpw&s=10" alt="" style={{ height: "55px", width: "auto" }} />
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiQ05HAF1SnS2dO3PbQmVWgKXtixnYN6cKa9o55qgWpw&s=10"
+                            alt=""
+                            style={{ height: "55px", width: "auto" }}
+                        />
                         <h2 className="m-0">ZENVORA</h2>
                     </Link>
 
@@ -38,19 +45,26 @@ const Header = () => {
                         <ul className="navbar-nav align-items-lg-center">
 
                             <li className="nav-item">
-                                <Link className="nav-link active effect" aria-current="page" to="/">Home</Link>
+                                <Link
+                                    className="nav-link active effect"
+                                    aria-current="page"
+                                    to="/"
+                                    onClick={() => dispatch(setCategory(""))}
+                                >
+                                    Home
+                                </Link>
                             </li>
 
                             <li className="nav-item">
 
                                 <Link
                                     to="/cart"
-                                    className="nav-link cart-hover d-inline-flex align-items-center gap-2"
+                                    className="nav-link d-inline-flex effect align-items-center gap-2 text-dark bg-transparent"
                                 >
                                     Cart
 
                                     <div className="position-relative cart-icon">
-                                        <SlBasketLoaded size={20} />
+                                        <SlBasketLoaded size={20} color="black" />
 
                                         {cartData?.length > 0 && (
                                             <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
